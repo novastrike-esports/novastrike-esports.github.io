@@ -22,9 +22,9 @@ footer{padding:23px 0;border-top:1px solid #ffffff1c;color:#8d9685;font-size:10p
 </style>
 </head>
 <body>
-<div class="intro" id="intro"><div class="intro-inner"><img src="https://cdn.jsdelivr.net/gh/abzuar9658/zia-app@main/Nova_Strike_Logo.webp" alt="Nova Strike Esports logo"><p>NOVA STRIKE ESPORTS · PRESENTS</p><button class="skip" id="skip">SKIP</button></div></div>
+<div class="intro" id="intro"><div class="intro-inner"><img src="Nova_Strike_Logo.webp" alt="Nova Strike Esports logo"><p>NOVA STRIKE ESPORTS · PRESENTS</p><button class="skip" id="skip">SKIP</button></div></div>
 <header><div class="wrap nav">
-<a class="brand" href="#home"><img src="https://cdn.jsdelivr.net/gh/abzuar9658/zia-app@main/Nova_Strike_Logo.webp" alt="Nova Strike"><span class="brand-text">NOVA <span>STRIKE</span><br>ESPORTS</span></a>
+<a class="brand" href="#home"><img src="Nova_Strike_Logo.webp" alt="Nova Strike"><span class="brand-text">NOVA <span>STRIKE</span><br>ESPORTS</span></a>
 <nav class="nav-links" id="nav"><a class="active" href="#home">HOME</a><a href="#daily">DAILY BATTLES</a><a href="#tournaments">TOURNAMENTS</a><a href="#store">STORE</a></nav>
 <div class="nav-right"><div class="server">SERVER<b>ASIA</b></div><a class="social" href="https://instagram.com/novastrike_esports" target="_blank" aria-label="Instagram">◎</a><a class="social" href="https://youtube.com/@nova_strike.esp1" target="_blank" aria-label="YouTube">▶</a><a class="join" href="https://wa.me/923207352012?text=NS%20SCRIMS" target="_blank">JOIN US ↗</a><button class="hamb" id="hamb" aria-label="Open menu">☰</button></div>
 </div></header>
@@ -44,14 +44,14 @@ footer{padding:23px 0;border-top:1px solid #ffffff1c;color:#8d9685;font-size:10p
 </div></section>
 
 <section class="map-section"><div class="wrap"><div class="map-head"><div><div class="section-kicker">BATTLEFIELD SELECT</div><h2>MAP</h2></div><div class="map-tabs"><button class="active" data-map="RONDO">RONDO</button><button data-map="ERANGEL">ERANGEL</button><button data-map="MIRAMAR">MIRAMAR</button></div></div>
-<div class="map-view" id="mapView"><div class="map-grid"></div><img class="map-img" id="mapImg" src="https://cdn.jsdelivr.net/gh/abzuar9658/zia-app@main/rondo.jpeg" alt="Rondo map" width="1008" height="1008" decoding="async"><div class="map-overlay"><small>SELECTED MAP</small><h3 id="mapName">RONDO</h3><p>Choose your battlefield. Match map rotation and room details will be announced by Nova Strike.</p></div><div class="map-controls"><button id="zoomIn">＋</button><button id="zoomOut">－</button><button id="reset">RESET</button></div></div>
+<div class="map-view" id="mapView"><div class="map-grid"></div><img class="map-img" id="mapImg" src="rondo.jpeg" alt="Rondo map" width="1008" height="1008" decoding="async"><div class="map-overlay"><small>SELECTED MAP</small><h3 id="mapName">RONDO</h3><p>Choose your battlefield. Match map rotation and room details will be announced by Nova Strike.</p></div><div class="map-controls"><button id="zoomIn">＋</button><button id="zoomOut">－</button><button id="reset">RESET</button></div></div>
 </div></section>
 </main>
 <footer><div class="wrap footer"><span><b>NOVA STRIKE ESPORTS</b> · DAILY BATTLES, EVERY DAY.</span><span>© <span id="year"></span> NOVA STRIKE. ALL RIGHTS RESERVED.</span></div></footer>
 <script>
 const intro=document.getElementById('intro');function skip(){intro.classList.add('hide');sessionStorage.setItem('nsIntroSeen','1')}document.getElementById('skip').addEventListener('click',skip);if(sessionStorage.getItem('nsIntroSeen'))intro.classList.add('hide');else setTimeout(skip,2800);
 const nav=document.getElementById('nav');document.getElementById('hamb').addEventListener('click',()=>nav.classList.toggle('open'));nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
-const MAP_CDN='https://cdn.jsdelivr.net/gh/abzuar9658/zia-app@main/';const MAP_IMG={RONDO:'rondo.jpeg',ERANGEL:'erangle.png',MIRAMAR:'miramar.jpeg'};Object.values(MAP_IMG).forEach(f=>{new Image().src=MAP_CDN+f});const mapImg=document.getElementById('mapImg');
+const MAP_CDN='';const MAP_IMG={RONDO:'rondo.jpeg',ERANGEL:'erangle.png',MIRAMAR:'miramar.jpeg'};Object.values(MAP_IMG).forEach(f=>{new Image().src=MAP_CDN+f});const mapImg=document.getElementById('mapImg');
 document.querySelectorAll('.map-tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.map-tabs button').forEach(x=>x.classList.remove('active'));b.classList.add('active');const m=b.dataset.map;document.getElementById('mapName').textContent=m;mapImg.classList.add('swap');setTimeout(()=>{mapImg.src=MAP_CDN+MAP_IMG[m];mapImg.alt=m.charAt(0)+m.slice(1).toLowerCase()+' map';zoom=1;drawZoom();mapImg.classList.remove('swap')},200);}));
 let zoom=1;function drawZoom(){mapImg.style.transform=`scale(${zoom})`}document.getElementById('zoomIn').onclick=()=>{zoom=Math.min(zoom+.15,2);drawZoom()};document.getElementById('zoomOut').onclick=()=>{zoom=Math.max(zoom-.15,.7);drawZoom()};document.getElementById('reset').onclick=()=>{zoom=1;drawZoom()};document.getElementById('year').textContent=new Date().getFullYear();
 </script>
